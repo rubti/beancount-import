@@ -56,8 +56,11 @@ class Degiro(beangulp.Importer):
                 fd.readline().strip()
             except UnicodeDecodeError:
                 return False
-        df = pd.read_csv(filepath, delimiter=",")
-        if list(df.columns) != self.ORIGINAL_HEADER:
+        try:
+            df = pd.read_csv(filepath, delimiter=",")
+            if list(df.columns) != self.ORIGINAL_HEADER:
+                return False
+        except pd.errors.ParserError:
             return False
         return True
 
